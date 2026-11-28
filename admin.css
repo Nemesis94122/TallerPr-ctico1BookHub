@@ -602,4 +602,120 @@
   border-radius: var(--radius-md);
   color: var(--color-text-muted);
 }
+.admin-report {
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  border: 1px solid transparent;
+}
+
+.admin-report-success {
+  background-color: #E3F1E8;
+  border-color: #A7D4B8;
+  color: #275838;
+}
+
+.admin-report-error {
+  background-color: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.admin-report ul {
+  margin-top: var(--space-xs);
+  padding-left: var(--space-lg);
+  list-style: disc;
+}
+
+.admin-chart-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-xl);
+  overflow: hidden;
+}
+
+.admin-chart-wrapper {
+  position: relative;
+  height: 280px;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background-color: rgba(18, 37, 64, 0.65);
+}
+
+.admin-modal-overlay[hidden] {
+  display: none;
+}
+
+.admin-modal-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.admin-form-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.admin-form-group label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.admin-form-group input,
+.admin-form-group select {
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 
