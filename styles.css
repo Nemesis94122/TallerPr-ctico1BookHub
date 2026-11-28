@@ -356,7 +356,7 @@ ul {
 .book-cover-wrapper {
   position: relative;
   background-color: var(--color-bg-subtle);
-  padding: var(--space-lg);
+  padding: 2.75rem var(--space-lg) var(--space-lg);
   display: flex;
   justify-content: center;
 }
@@ -365,12 +365,14 @@ ul {
   position: absolute;
   top: var(--space-sm);
   left: var(--space-sm);
+  z-index: 1;
   padding: 0.25rem 0.65rem;
   font-size: var(--text-xs);
   font-weight: 700;
   border-radius: 999px;
   color: var(--color-white);
 }
+
 
 .tag-new {
   background-color: var(--color-secondary);
