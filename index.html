@@ -166,6 +166,28 @@
             </div>
 
             <div id="admin-validation-report" aria-live="polite"></div>
+                        <form id="admin-book-form" class="admin-form-card" hidden>
+              <div class="admin-form-header">
+                <h3 id="admin-form-title" class="admin-table-title">Registrar nuevo libro</h3>
+                <button type="button" id="admin-form-cancel" class="admin-action-btn admin-action-delete">Cancelar</button>
+              </div>
+              <input type="hidden" id="book-id">
+              <div class="admin-form-grid">
+                <div class="admin-form-group"><label for="book-codigo">Código</label><input id="book-codigo" placeholder="LIB036" required></div>
+                <div class="admin-form-group"><label for="book-titulo">Título</label><input id="book-titulo" placeholder="Título del libro" required></div>
+                <div class="admin-form-group"><label for="book-categoria">Categoría</label><select id="book-categoria" required><option value="Literatura">Literatura</option><option value="Ciencia y tecnología">Ciencia y tecnología</option><option value="Tecnología">Tecnología</option><option value="Educación">Educación</option><option value="Historia">Historia</option><option value="Infantil">Infantil</option><option value="Infantil y juvenil">Infantil y juvenil</option><option value="Desarrollo personal">Desarrollo personal</option></select></div>
+                <div class="admin-form-group"><label for="book-autor">Autor</label><input id="book-autor" placeholder="Nombre del autor" required></div>
+                <div class="admin-form-group"><label for="book-editorial">Editorial</label><input id="book-editorial" placeholder="Editorial" required></div>
+                <div class="admin-form-group"><label for="book-isbn">ISBN (13 dígitos)</label><input id="book-isbn" placeholder="9789580000367" required></div>
+                <div class="admin-form-group"><label for="book-anio">Año publicación</label><input type="number" id="book-anio" min="1450" max="2026" value="2026" required></div>
+                <div class="admin-form-group"><label for="book-precio">Precio COP</label><input type="number" id="book-precio" min="1" step="1" placeholder="55000" required></div>
+                <div class="admin-form-group"><label for="book-stock">Stock actual</label><input type="number" id="book-stock" min="0" step="1" value="10" required></div>
+                <div class="admin-form-group"><label for="book-stock-min">Stock mínimo</label><input type="number" id="book-stock-min" min="0" step="1" value="5" required></div>
+                <div class="admin-form-group"><label for="book-activo">Estado en catálogo</label><select id="book-activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+              </div>
+              <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Guardar libro</button></div>
+            </form>
+
 
             <div class="admin-kpi-grid" aria-label="Indicadores clave de inventario">
               <article class="admin-kpi-card">
