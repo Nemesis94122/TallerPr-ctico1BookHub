@@ -87,8 +87,7 @@
         </div>
       </div>
     </section>
-
-    <section class="benefits-section" id="beneficios" aria-labelledby="beneficios-heading">
+        <section class="benefits-section" id="beneficios" aria-labelledby="beneficios-heading">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow-tag">Compromiso editorial</span>
@@ -148,9 +147,8 @@
               <ul class="admin-nav-list">
                 <li><a href="#panel-admin" class="admin-nav-link is-active"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Resumen general</span></a></li>
                 <li><a href="#grid-inventario" class="admin-nav-link"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Catálogo de libros</span></a></li>
+                <li><a href="#admin-chart-section" class="admin-nav-link"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Estadísticas</span></a></li>
                 <li><a href="#categorias" class="admin-nav-link"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg><span>Categorías</span></a></li>
-                <li><a href="#beneficios" class="admin-nav-link"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span>Pedidos y envíos</span></a></li>
-                <li><a href="#suscripcion" class="admin-nav-link"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Suscriptores</span></a></li>
               </ul>
             </div>
             <div class="admin-sidebar-footer"><p class="admin-user-name">Coordinador Editorial</p><p class="admin-user-location">Sede Bogotá · Colombia</p></div>
@@ -161,37 +159,15 @@
               <div class="admin-welcome">
                 <span class="eyebrow-tag">Gestión de inventario</span>
                 <h2 id="admin-heading" class="admin-title">Panel de administración</h2>
-                <p class="admin-subtitle">Administra el catálogo de libros, filtra existencias y conserva tus cambios automáticamente.</p>
+                <p class="admin-subtitle">Administra el catálogo, aplica filtros combinados y visualiza métricas en tiempo real.</p>
               </div>
               <div class="admin-quick-actions">
-                <button type="button" id="btn-open-register" class="btn btn-primary">+ Registrar libro</button>
+                <button type="button" id="btn-open-register" class="btn btn-primary">+ Agregar libro</button>
                 <button type="button" id="btn-reset-storage" class="btn btn-outline">Restaurar datos</button>
               </div>
             </div>
 
             <div id="admin-validation-report" aria-live="polite"></div>
-
-            <form id="admin-book-form" class="admin-form-card" hidden>
-              <div class="admin-form-header">
-                <h3 id="admin-form-title" class="admin-table-title">Registrar nuevo libro</h3>
-                <button type="button" id="admin-form-cancel" class="admin-action-btn admin-action-delete">Cancelar</button>
-              </div>
-              <input type="hidden" id="book-id">
-              <div class="admin-form-grid">
-                <div class="admin-form-group"><label for="book-codigo">Código</label><input id="book-codigo" placeholder="LIB036" required></div>
-                <div class="admin-form-group"><label for="book-titulo">Título</label><input id="book-titulo" placeholder="Título del libro" required></div>
-                <div class="admin-form-group"><label for="book-categoria">Categoría</label><select id="book-categoria" required><option value="Literatura">Literatura</option><option value="Ciencia y tecnología">Ciencia y tecnología</option><option value="Educación">Educación</option><option value="Historia">Historia</option><option value="Infantil y juvenil">Infantil y juvenil</option><option value="Desarrollo personal">Desarrollo personal</option></select></div>
-                <div class="admin-form-group"><label for="book-autor">Autor</label><input id="book-autor" placeholder="Nombre del autor" required></div>
-                <div class="admin-form-group"><label for="book-editorial">Editorial</label><input id="book-editorial" placeholder="Editorial" required></div>
-                <div class="admin-form-group"><label for="book-isbn">ISBN (13 dígitos)</label><input id="book-isbn" placeholder="9789580000367" required></div>
-                <div class="admin-form-group"><label for="book-anio">Año publicación</label><input type="number" id="book-anio" min="1450" max="2026" value="2026" required></div>
-                <div class="admin-form-group"><label for="book-precio">Precio COP</label><input type="number" id="book-precio" min="1" step="1" placeholder="55000" required></div>
-                <div class="admin-form-group"><label for="book-stock">Stock actual</label><input type="number" id="book-stock" min="0" step="1" value="10" required></div>
-                <div class="admin-form-group"><label for="book-stock-min">Stock mínimo</label><input type="number" id="book-stock-min" min="0" step="1" value="5" required></div>
-                <div class="admin-form-group"><label for="book-activo">Estado en catálogo</label><select id="book-activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
-              </div>
-              <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Guardar libro</button></div>
-            </form>
 
             <div class="admin-kpi-grid" aria-label="Indicadores clave de inventario">
               <article class="admin-kpi-card">
@@ -210,11 +186,20 @@
                 <p class="admin-kpi-description">Suma del precio por cantidad disponible en pesos colombianos.</p>
               </article>
             </div>
+                        <div class="admin-chart-card" id="admin-chart-section">
+              <div class="admin-table-header">
+                <h3 class="admin-table-title">Distribución de libros por categoría</h3>
+                <span class="admin-table-count">Actualización en tiempo real</span>
+              </div>
+              <div class="admin-chart-wrapper">
+                <canvas id="admin-category-chart" aria-label="Gráfico de barras de cantidad de libros por categoría"></canvas>
+              </div>
+            </div>
 
             <div class="admin-toolbar" id="grid-inventario">
               <div class="admin-toolbar-search">
                 <label for="admin-search-input" class="admin-sr-label">Buscar libro</label>
-                <input type="search" id="admin-search-input" placeholder="Buscar por título, autor, código o ISBN...">
+                <input type="search" id="admin-search-input" placeholder="Buscar por título, autor, editorial o ISBN...">
               </div>
               <div class="admin-toolbar-filters">
                 <select id="admin-filter-category" aria-label="Filtrar por categoría">
@@ -226,11 +211,53 @@
                   <option value="Infantil y juvenil">Infantil y juvenil</option>
                   <option value="Desarrollo personal">Desarrollo personal</option>
                 </select>
+                <select id="admin-filter-editorial" aria-label="Filtrar por editorial">
+                  <option value="">Todas las editoriales</option>
+                </select>
                 <select id="admin-filter-status" aria-label="Filtrar por estado">
                   <option value="">Todos los estados</option>
                   <option value="Disponible">Disponible</option>
                   <option value="Stock bajo">Stock bajo</option>
-              <section class="newsletter-section" id="suscripcion" aria-labelledby="suscripcion-heading">
+                  <option value="Agotado">Agotado</option>
+                </select>
+                <button type="button" id="btn-clear-filters" class="btn btn-outline">Limpiar filtros</button>
+              </div>
+              <span class="admin-table-count" id="admin-cards-count">0 libros mostrados</span>
+            </div>
+
+            <div class="admin-books-grid" id="admin-books-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-book-modal" class="admin-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-form-title" hidden>
+        <div class="admin-modal-dialog">
+          <form id="admin-book-form" class="admin-form-card">
+            <div class="admin-form-header">
+              <h3 id="admin-form-title" class="admin-table-title">Agregar nuevo libro</h3>
+              <button type="button" id="admin-form-cancel" class="admin-action-btn admin-action-delete">Cerrar</button>
+            </div>
+            <div id="admin-modal-errors" aria-live="polite"></div>
+            <input type="hidden" id="book-id">
+            <div class="admin-form-grid">
+              <div class="admin-form-group"><label for="book-codigo">Código</label><input id="book-codigo" placeholder="LIB036" required></div>
+              <div class="admin-form-group"><label for="book-titulo">Título</label><input id="book-titulo" placeholder="Título del libro" required></div>
+              <div class="admin-form-group"><label for="book-categoria">Categoría</label><select id="book-categoria" required><option value="Literatura">Literatura</option><option value="Ciencia y tecnología">Ciencia y tecnología</option><option value="Educación">Educación</option><option value="Historia">Historia</option><option value="Infantil y juvenil">Infantil y juvenil</option><option value="Desarrollo personal">Desarrollo personal</option></select></div>
+              <div class="admin-form-group"><label for="book-autor">Autor</label><input id="book-autor" placeholder="Nombre del autor" required></div>
+              <div class="admin-form-group"><label for="book-editorial">Editorial</label><input id="book-editorial" placeholder="Editorial" required></div>
+              <div class="admin-form-group"><label for="book-isbn">ISBN (13 dígitos)</label><input id="book-isbn" placeholder="9789580000367" required></div>
+              <div class="admin-form-group"><label for="book-anio">Año publicación</label><input type="number" id="book-anio" min="1450" max="2026" value="2026" required></div>
+              <div class="admin-form-group"><label for="book-precio">Precio COP</label><input type="number" id="book-precio" min="1" step="1" placeholder="55000" required></div>
+              <div class="admin-form-group"><label for="book-stock">Stock actual</label><input type="number" id="book-stock" min="0" step="1" value="10" required></div>
+              <div class="admin-form-group"><label for="book-stock-min">Stock mínimo</label><input type="number" id="book-stock-min" min="0" step="1" value="5" required></div>
+              <div class="admin-form-group"><label for="book-activo">Estado en catálogo</label><select id="book-activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+            </div>
+            <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Guardar libro</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+        <section class="newsletter-section" id="suscripcion" aria-labelledby="suscripcion-heading">
       <div class="container newsletter-box">
         <div class="newsletter-copy">
           <h2 id="suscripcion-heading" class="newsletter-title">Únete al Club de Lectura BookHub</h2>
@@ -263,6 +290,7 @@
     <div class="footer-bottom"><div class="container"><p class="copyright-text">&copy; 2026 BookHub Colombia · Todos los derechos reservados.</p></div></div>
   </footer>
 
+  <script src="https://jsdelivr.net"></script>
   <script src="validacion.js"></script>
   <script src="app.js"></script>
 </body>
