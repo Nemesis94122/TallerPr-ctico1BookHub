@@ -95,12 +95,13 @@ function actualizarGrafico() {
   const etiquetas = Object.keys(conteo);
   const valores = Object.values(conteo);
 
-  if (graficoCategorias) {
+   if (graficoCategorias) {
     graficoCategorias.data.labels = etiquetas;
     graficoCategorias.data.datasets[0].data = valores;
     graficoCategorias.update();
     return;
   }
+
 
   graficoCategorias = new Chart(canvas, {
     type: 'bar',
