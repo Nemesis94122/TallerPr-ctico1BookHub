@@ -6,6 +6,7 @@
 
 .admin-shell,
 .admin-sidebar,
+.admin-nav-list,
 .admin-kpi-card {
   display: flex;
   flex-direction: column;
@@ -17,15 +18,6 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   overflow: hidden;
-  position: relative;
-}
-
-.admin-menu-checkbox {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
 }
 
 .admin-mobile-bar,
@@ -41,35 +33,36 @@
   padding: var(--space-md);
 }
 
-.admin-hamburger-btn {
+.admin-hamburger-btn,
+.admin-kpi-icon,
+.admin-action-btn {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 5px;
+}
+
+.admin-hamburger-btn {
   width: 44px;
   height: 44px;
-  padding: 10px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: inherit;
+  background-color: transparent;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  transition: background-color var(--transition-base);
+  transition: background-color 0.3s ease;
 }
 
 .admin-hamburger-btn:hover,
 .admin-nav-link:hover {
   background-color: var(--color-primary-dark);
+  color: var(--color-white);
 }
 
-.admin-menu-checkbox:focus-visible + .admin-mobile-bar .admin-hamburger-btn {
+.admin-hamburger-btn:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
-}
-
-.admin-hamburger-line {
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-white);
-  border-radius: 2px;
 }
 
 .admin-mobile-brand,
@@ -85,14 +78,9 @@
 }
 
 .admin-sidebar {
-  display: none;
   justify-content: space-between;
   padding: var(--space-lg);
   color: #E6ECF5;
-}
-
-.admin-menu-checkbox:checked ~ .admin-sidebar {
-  display: flex;
 }
 
 .admin-sidebar-header {
@@ -107,8 +95,15 @@
 }
 
 .admin-sidebar-role,
-.admin-user-location {
+.admin-user-location,
+.admin-table-count,
+.admin-badge,
+.admin-action-btn {
   font-size: var(--text-xs);
+}
+
+.admin-sidebar-role,
+.admin-user-location {
   color: #B8C7DC;
 }
 
@@ -118,8 +113,6 @@
 }
 
 .admin-nav-list {
-  display: flex;
-  flex-direction: column;
   gap: 0.35rem;
 }
 
@@ -133,10 +126,6 @@
   font-size: var(--text-sm);
   font-weight: 500;
   transition: background-color var(--transition-base), color var(--transition-base);
-}
-
-.admin-nav-link:hover {
-  color: var(--color-white);
 }
 
 .admin-nav-link.is-active {
@@ -162,9 +151,18 @@
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+.admin-user-name,
+.admin-kpi-title,
+.admin-table th,
+.admin-cell-code,
+.admin-cell-title,
+.admin-table-count,
+.admin-action-btn {
+  font-weight: 600;
+}
+
 .admin-user-name {
   font-size: var(--text-sm);
-  font-weight: 600;
   color: var(--color-white);
 }
 
@@ -191,21 +189,32 @@
 }
 
 .admin-subtitle,
-.admin-kpi-description {
-  font-size: var(--text-sm);
+.admin-kpi-description,
+.admin-table-count {
   color: var(--color-text-muted);
 }
 
+.admin-subtitle,
+.admin-kpi-description,
+.admin-table {
+  font-size: var(--text-sm);
+}
+
 .admin-quick-actions,
-.admin-row-actions {
+.admin-row-actions,
+.admin-kpi-header,
+.admin-table-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+}
+
+.admin-quick-actions,
+.admin-table-header {
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
 .admin-row-actions {
-  flex-wrap: nowrap;
   gap: 0.45rem;
 }
 
@@ -235,16 +244,11 @@
 }
 
 .admin-kpi-header {
-  display: flex;
-  align-items: center;
   gap: var(--space-sm);
   margin-bottom: var(--space-md);
 }
 
 .admin-kpi-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 42px;
   height: 42px;
   border-radius: var(--radius-md);
@@ -273,16 +277,19 @@
 
 .admin-kpi-title {
   font-size: var(--text-base);
-  font-weight: 600;
 }
 
 .admin-kpi-value {
   font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   font-weight: 700;
   color: var(--color-primary);
-  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   margin-bottom: var(--space-xs);
+}
+
+.admin-kpi-value,
+.admin-cell-num {
+  font-variant-numeric: tabular-nums;
 }
 
 .admin-kpi-description {
@@ -294,11 +301,7 @@
 }
 
 .admin-table-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
   padding: var(--space-md) var(--space-lg);
   border-bottom: 1px solid var(--color-border);
 }
@@ -307,12 +310,6 @@
   font-size: var(--text-lg);
   font-weight: 600;
   color: var(--color-primary);
-}
-
-.admin-table-count {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-text-muted);
 }
 
 .admin-table-responsive {
@@ -326,7 +323,6 @@
   min-width: 780px;
   border-collapse: collapse;
   text-align: left;
-  font-size: var(--text-sm);
 }
 
 .admin-table thead {
@@ -359,24 +355,14 @@
   background-color: var(--color-bg-subtle);
 }
 
-.admin-cell-code,
-.admin-cell-title {
-  font-weight: 600;
-}
-
 .admin-cell-code {
   color: var(--color-primary);
-}
-
-.admin-cell-num {
-  font-variant-numeric: tabular-nums;
 }
 
 .admin-badge {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.65rem;
-  font-size: var(--text-xs);
   font-weight: 700;
   border-radius: 999px;
 }
@@ -397,14 +383,9 @@
 }
 
 .admin-action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-height: 34px;
   padding: 0.35rem 0.7rem;
   font-family: inherit;
-  font-size: var(--text-xs);
-  font-weight: 600;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background-color: transparent;
@@ -432,6 +413,24 @@
   color: var(--color-white);
 }
 
+@media (max-width: 991px) {
+  .admin-sidebar {
+    max-height: 0;
+    opacity: 0;
+    padding-block: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease, visibility 0.3s ease;
+  }
+
+  .admin-sidebar.is-open {
+    max-height: 600px;
+    opacity: 1;
+    padding-block: var(--space-lg);
+    visibility: visible;
+  }
+}
+
 @media (min-width: 768px) {
   .admin-topbar {
     flex-direction: row;
@@ -455,7 +454,6 @@
   }
 
   .admin-sidebar {
-    display: flex;
     width: 245px;
     flex-shrink: 0;
   }
